@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | FalconPips AI</title>
+    <meta
+      name="description"
+      content="Create your FalconPips AI account."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Instrument Serif", "serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              brand: {
+                midnight: "#0B1405",
+                white: "#FFFFFF",
+                lime: "#C7F45B",
+                rose: "#FB7185",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        background: #0b1405;
+        color: #fff;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .font-instrument-serif {
+        font-family: "Instrument Serif", serif;
+      }
+
+      .grid-bg {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 96px 160px;
+        mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+        -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+      }
+
+      .glass-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(16, 28, 8, 0.82));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-brand-midnight text-brand-white" data-auth-page="true">
+    <div class="fixed inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl">
+      <nav
+        aria-label="Primary Navigation"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#0B1405]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+      >
+        <a href="index.html#home" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-8 h-8 rounded-full bg-brand-lime/15 border border-brand-lime/35 flex items-center justify-center text-brand-lime font-mono text-xs">FP</span>
+          <span class="text-sm font-semibold tracking-tight">FalconPips <span class="text-brand-lime">AI</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-5">
+          <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Home</a>
+          <a href="account-management.html" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Account Management</a>
+          <a href="index.html#pricing" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Plans</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <div data-auth-anonymous class="flex items-center gap-2">
+            <a href="login.html" class="hidden sm:inline-flex text-xs font-medium text-white/80 hover:text-brand-lime px-3 py-2 transition-colors">Log In</a>
+            <a href="signup.html" aria-current="page" class="inline-flex items-center text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Sign Up</a>
+          </div>
+          <a href="index.html#home" data-authenticated hidden class="inline-flex items-center text-xs font-medium text-white/80 hover:text-brand-lime px-3 py-2 transition-colors">Home</a>
+        </div>
+        <div class="md:hidden w-full flex items-center justify-center gap-5 border-t border-white/10 pt-2">
+          <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime">Home</a>
+          <a href="account-management.html" class="text-xs text-white/70 hover:text-brand-lime">Account Management</a>
+          <a href="index.html#pricing" class="text-xs text-white/70 hover:text-brand-lime">Plans</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative z-10 min-h-screen flex items-center justify-center px-5 pt-36 pb-16">
+      <section class="w-full max-w-md">
+        <div class="text-center mb-7">
+          <span class="inline-flex items-center rounded-full border border-brand-lime/25 bg-brand-lime/10 px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-brand-lime">Join FalconPips AI</span>
+          <h1 class="font-instrument-serif text-5xl sm:text-6xl text-white mt-4">Create your account.</h1>
+          <p class="text-sm text-white/65 font-light mt-3">Set up your member profile to get started.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="rounded-xl border border-brand-lime/20 bg-brand-lime/[0.06] px-4 py-3 mb-6">
+            <p class="text-xs text-white/70 leading-relaxed">
+              Accounts are created with Firebase Authentication. Your password is never stored by this page.
+            </p>
+          </div>
+          <form id="signup-form" class="space-y-4">
+            <div>
+              <label for="signup-name" class="block text-xs font-medium text-white/75 mb-2">Full name</label>
+              <input
+                id="signup-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                class="w-full rounded-xl bg-[#0B1405]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
+                placeholder="Your name"
+              />
+            </div>
+            <div>
+              <label for="signup-email" class="block text-xs font-medium text-white/75 mb-2">Email address</label>
+              <input
+                id="signup-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                class="w-full rounded-xl bg-[#0B1405]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div>
+              <label for="signup-password" class="block text-xs font-medium text-white/75 mb-2">Password</label>
+              <input
+                id="signup-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+                class="w-full rounded-xl bg-[#0B1405]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
+                placeholder="At least 8 characters"
+              />
+            </div>
+            <div>
+              <label for="signup-confirm-password" class="block text-xs font-medium text-white/75 mb-2">Confirm password</label>
+              <input
+                id="signup-confirm-password"
+                name="confirm-password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+                class="w-full rounded-xl bg-[#0B1405]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
+                placeholder="Re-enter your demo password"
+              />
+            </div>
+            <button type="submit" class="w-full rounded-full bg-brand-lime text-brand-midnight font-semibold text-sm py-3 hover:bg-[#d3f77a] transition-colors">
+              Create Account
+            </button>
+            <div class="relative flex items-center gap-3 text-[11px] text-white/40">
+              <span class="h-px flex-1 bg-white/10"></span><span>OR</span><span class="h-px flex-1 bg-white/10"></span>
+            </div>
+            <button type="button" data-google-sign-in class="w-full rounded-full border border-white/15 bg-white/[0.04] text-white font-medium text-sm py-3 hover:bg-white/[0.08] transition-colors">
+              Sign Up with Google
+            </button>
+            <p id="form-notice" data-auth-message class="hidden rounded-xl border border-brand-lime/25 bg-brand-lime/[0.06] px-4 py-3 text-xs leading-relaxed text-white/75" aria-live="polite"></p>
+          </form>
+          <p class="text-center text-sm text-white/60 mt-6">
+            Already have an account?
+            <a href="login.html" class="font-medium text-brand-lime hover:text-white transition-colors">Log in</a>
+          </p>
+        </div>
+        <p class="text-center text-[11px] text-white/40 leading-relaxed mt-5">
+          Trading forex involves substantial risk. Review all service terms and risks before participating.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="auth.js"></script>
+  </body>
+</html>

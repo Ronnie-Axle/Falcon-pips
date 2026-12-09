@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Management | FalconPips AI</title>
+    <meta
+      name="description"
+      content="Learn about FalconPips AI managed account arrangements and request more information."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Instrument Serif", "serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              brand: {
+                midnight: "#0B1405",
+                white: "#FFFFFF",
+                lime: "#C7F45B",
+                rose: "#FB7185",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        background: #0b1405;
+        color: #fff;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .font-instrument-serif {
+        font-family: "Instrument Serif", serif;
+      }
+
+      .grid-bg {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 96px 160px;
+        mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+        -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+      }
+
+      .glass-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(16, 28, 8, 0.82));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .field-control {
+        width: 100%;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(11, 20, 5, 0.8);
+        padding: 0.75rem 1rem;
+        color: white;
+        font: inherit;
+        font-size: 0.875rem;
+      }
+
+      .field-control::placeholder {
+        color: rgba(255, 255, 255, 0.32);
+      }
+
+      .field-control:focus {
+        outline: none;
+        border-color: rgba(199, 244, 91, 0.65);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-brand-midnight text-brand-white" data-auth-protected="true">
+    <div class="fixed inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl">
+      <nav
+        aria-label="Primary Navigation"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#0B1405]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+      >
+        <a href="index.html#home" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-8 h-8 rounded-full bg-brand-lime/15 border border-brand-lime/35 flex items-center justify-center text-brand-lime font-mono text-xs">FP</span>
+          <span class="text-sm font-semibold tracking-tight">FalconPips <span class="text-brand-lime">AI</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-5">
+          <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Home</a>
+          <a href="account-management.html" aria-current="page" class="text-xs text-brand-lime">Account Management</a>
+          <a href="index.html#pricing" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Plans</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <div data-auth-anonymous class="flex items-center gap-2">
+            <a href="login.html" class="hidden sm:inline-flex text-xs font-medium text-white/80 hover:text-brand-lime px-3 py-2 transition-colors">Log In</a>
+            <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Sign Up</a>
+          </div>
+          <div data-authenticated hidden class="flex items-center gap-2">
+            <a href="index.html#home" class="hidden sm:inline-flex text-xs text-white/75 hover:text-brand-lime px-2 py-2 transition-colors">Home</a>
+            <button type="button" data-auth-logout class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Log Out</button>
+          </div>
+        </div>
+        <div class="md:hidden w-full flex items-center justify-center gap-5 border-t border-white/10 pt-2">
+          <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime">Home</a>
+          <a href="account-management.html" aria-current="page" class="text-xs text-brand-lime">Account Management</a>
+          <a href="index.html#pricing" class="text-xs text-white/70 hover:text-brand-lime">Plans</a>
+        </div>
+      </nav>
+    </header>
+
+    <div id="auth-gate" class="relative z-10 min-h-screen flex items-center justify-center px-5 pt-36 pb-16">
+      <p data-auth-message class="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm text-white/70" role="status" aria-live="polite">
+        Checking your sign-in status…
+      </p>
+    </div>
+    <main id="protected-content" hidden class="relative z-10 pt-36 pb-20">
+      <section class="container mx-auto px-5 sm:px-6 lg:px-12 max-w-7xl">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-brand-lime">Your account</span>
+            <h1 data-auth-name class="text-xl sm:text-2xl font-semibold text-white mt-2">FalconPips member</h1>
+            <p data-auth-email class="text-sm text-white/65 mt-1">Loading account email…</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-xs text-white/55">
+              <span>Sign-in method: <span data-auth-provider class="text-white/80">—</span></span>
+              <span>Account created: <span data-auth-created class="text-white/80">—</span></span>
+            </div>
+            <p data-auth-message class="hidden mt-3 rounded-xl border border-brand-lime/25 bg-brand-lime/[0.06] px-4 py-3 text-xs leading-relaxed text-white/75" aria-live="polite"></p>
+          </div>
+          <button type="button" data-auth-logout class="shrink-0 rounded-full border border-white/15 bg-white/[0.04] hover:border-brand-lime/40 text-white text-xs font-medium px-5 py-2.5 transition-colors">
+            Log Out
+          </button>
+        </div>
+
+        <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+          <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-brand-lime">Managed Accounts</span>
+          <h1 class="font-instrument-serif text-5xl sm:text-6xl lg:text-7xl text-white tracking-tight mt-4">Account Management</h1>
+          <p class="text-base sm:text-lg text-white/70 font-light leading-relaxed mt-5">
+            A managed account arrangement with a proposed 50/50 profit split. The service description lists a $50 starting amount; confirm all terms and risks before funding.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          <article class="glass-card rounded-2xl p-6 sm:p-7">
+            <div class="w-11 h-11 rounded-xl bg-brand-lime/10 border border-brand-lime/25 flex items-center justify-center text-brand-lime mb-5" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+            </div>
+            <h2 class="text-lg font-semibold text-white mb-2">You fund the account</h2>
+            <p class="text-sm text-white/65 font-light leading-relaxed">The account remains in your name and under your ownership. Review the broker and withdrawal terms independently.</p>
+          </article>
+          <article class="glass-card rounded-2xl p-6 sm:p-7">
+            <div class="w-11 h-11 rounded-xl bg-brand-lime/10 border border-brand-lime/25 flex items-center justify-center text-brand-lime mb-5" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+            </div>
+            <h2 class="text-lg font-semibold text-white mb-2">Risk parameters matter</h2>
+            <p class="text-sm text-white/65 font-light leading-relaxed">Discuss position sizing, drawdown limits, trade permissions and reporting before entering any arrangement.</p>
+          </article>
+          <article class="glass-card rounded-2xl p-6 sm:p-7">
+            <div class="w-11 h-11 rounded-xl bg-brand-lime/10 border border-brand-lime/25 flex items-center justify-center text-brand-lime mb-5" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M16 3h3a2 2 0 0 1 2 2v3" /><path d="M8 21H5a2 2 0 0 1-2-2v-3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /><path d="M8 12h8" /></svg>
+            </div>
+            <h2 class="text-lg font-semibold text-white mb-2">Proposed profit split</h2>
+            <p class="text-sm text-white/65 font-light leading-relaxed">The advertised arrangement describes a 50/50 split of profits. Get the calculation, fees and loss allocation in writing.</p>
+          </article>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6 flex items-start gap-4 mb-12">
+          <span class="w-10 h-10 shrink-0 rounded-xl bg-brand-lime/10 border border-brand-lime/25 flex items-center justify-center text-brand-lime" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4" /><path d="M12 17h.01" /><path d="M10.3 3.9 1.8 18.6A1.6 1.6 0 0 0 3.2 21h17.6a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>
+          </span>
+          <p class="text-sm text-white/70 font-light leading-relaxed pt-1">
+            Forex and leveraged trading can result in the loss of all capital. A profit split, risk rules or past performance cannot guarantee future returns. Never share your broker password, investor password, one-time code or account recovery details in an inquiry form.
+          </p>
+        </div>
+      </section>
+
+      <section id="application" class="container mx-auto px-5 sm:px-6 lg:px-12 max-w-5xl">
+        <div class="max-w-2xl mb-8">
+          <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-brand-lime">Request Information</span>
+          <h2 class="font-instrument-serif text-4xl sm:text-5xl text-white mt-3">Start with a conversation.</h2>
+          <p class="text-sm text-white/65 font-light leading-relaxed mt-3">
+            Share basic contact and experience details so the arrangement can be discussed. This preview is not connected to a secure application service and will not submit or store your information.
+          </p>
+        </div>
+
+        <form id="management-form" class="glass-card rounded-3xl p-6 sm:p-9 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="full-name" class="block text-xs font-medium text-white/75 mb-2">Full name</label>
+              <input id="full-name" name="name" type="text" autocomplete="name" required class="field-control" placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-medium text-white/75 mb-2">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="off" required class="field-control" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="phone" class="block text-xs font-medium text-white/75 mb-2">Phone (optional)</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" class="field-control" placeholder="Your phone number" />
+            </div>
+            <div>
+              <label for="country" class="block text-xs font-medium text-white/75 mb-2">Country</label>
+              <input id="country" name="country" type="text" autocomplete="country-name" required class="field-control" placeholder="Your country" />
+            </div>
+            <div>
+              <label for="account-size" class="block text-xs font-medium text-white/75 mb-2">Approximate account size (USD)</label>
+              <input id="account-size" name="account-size" type="number" min="50" step="any" required class="field-control" placeholder="Starting from $50" />
+            </div>
+            <div>
+              <label for="experience" class="block text-xs font-medium text-white/75 mb-2">Trading experience</label>
+              <select id="experience" name="experience" required class="field-control">
+                <option value="">Select experience level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="broker" class="block text-xs font-medium text-white/75 mb-2">Broker (optional)</label>
+              <input id="broker" name="broker" type="text" class="field-control" placeholder="Broker name only — never include account credentials" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="goals" class="block text-xs font-medium text-white/75 mb-2">What would you like to discuss?</label>
+              <textarea id="goals" name="goals" rows="4" required class="field-control resize-y" placeholder="Share your goals and questions. Do not include passwords, account numbers or other sensitive financial information."></textarea>
+            </div>
+          </div>
+          <label class="flex items-start gap-3 text-xs text-white/65 leading-relaxed">
+            <input id="risk-acknowledgement" type="checkbox" required class="mt-0.5 accent-[#C7F45B]" />
+            <span>I understand trading involves substantial risk and returns are not guaranteed.</span>
+          </label>
+          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-brand-lime hover:bg-[#d3f77a] text-brand-midnight font-semibold text-sm px-6 py-3 transition-colors">
+            Request Information
+          </button>
+          <p id="form-notice" class="hidden rounded-xl border border-brand-lime/25 bg-brand-lime/[0.06] px-4 py-3 text-xs leading-relaxed text-white/75" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 py-8">
+      <div class="container mx-auto px-5 sm:px-6 lg:px-12 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="index.html#home" class="text-sm font-semibold text-white">FalconPips <span class="text-brand-lime">AI</span></a>
+        <div class="flex items-center gap-5 text-xs text-white/55">
+          <a href="login.html" class="hover:text-brand-lime transition-colors">Log In</a>
+          <a href="signup.html" class="hover:text-brand-lime transition-colors">Sign Up</a>
+          <a href="index.html#risk-calculator" class="hover:text-brand-lime transition-colors">Risk Calculator</a>
+        </div>
+        <p class="text-[11px] text-white/40">Trading involves risk. Past performance does not guarantee future results.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("management-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var notice = document.getElementById("form-notice");
+        notice.textContent = "Preview only: this page is not connected to a secure application service. No information was submitted or saved.";
+        notice.classList.remove("hidden");
+      });
+    </script>
+    <script type="module" src="auth.js"></script>
+  </body>
+</html>
