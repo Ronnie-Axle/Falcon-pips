@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | FalconPips AI</title>
+    <meta name="description" content="FalconPips AI member dashboard — track your plan status and connect your broker account for management." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Open Sans", "sans-serif"],
+              serif: ["Montserrat", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              brand: {
+                midnight: "#0B1405",
+                white: "#FFFFFF",
+                lime: "#C7F45B",
+                rose: "#FB7185",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        background: #0b1405;
+        color: #fff;
+        font-family: "Open Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .grid-bg {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 96px 160px;
+        mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+        -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+      }
+
+      .glass-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(16, 28, 8, 0.82));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .field-control {
+        width: 100%;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(11, 20, 5, 0.8);
+        padding: 0.9rem 1rem;
+        color: #fff;
+        font: inherit;
+        font-size: 0.9rem;
+      }
+
+      .field-control::placeholder {
+        color: rgba(255, 255, 255, 0.32);
+      }
+
+      .field-control:focus {
+        outline: none;
+        border-color: rgba(199, 244, 91, 0.65);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-brand-midnight text-brand-white" data-auth-protected="true">
+    <div class="fixed inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl">
+      <nav
+        aria-label="Primary Navigation"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#0B1405]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+      >
+        <a href="index.html#home" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-8 h-8 rounded-full bg-brand-lime/15 border border-brand-lime/35 flex items-center justify-center text-brand-lime font-mono text-xs">FP</span>
+          <span class="text-sm font-semibold tracking-tight">FalconPips <span class="text-brand-lime">AI</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-5">
+          <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Home</a>
+          <a href="bots.html" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Bots</a>
+          <a href="pricing.html" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Pricing</a>
+          <a href="dashboard.html" aria-current="page" class="text-xs text-brand-lime">Dashboard</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <div data-auth-anonymous class="flex items-center gap-2">
+            <a href="login.html" class="inline-flex items-center text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Log In</a>
+          </div>
+          <div data-authenticated hidden class="flex items-center gap-2">
+            <a href="account-management.html" class="hidden sm:inline-flex text-xs text-white/75 hover:text-brand-lime px-2 py-2 transition-colors">Account</a>
+            <button type="button" data-auth-logout class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Log Out</button>
+          </div>
+        </div>
+        <div class="md:hidden w-full flex items-center justify-center gap-5 border-t border-white/10 pt-2">
+          <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime">Home</a>
+          <a href="bots.html" class="text-xs text-white/70 hover:text-brand-lime">Bots</a>
+          <a href="pricing.html" class="text-xs text-white/70 hover:text-brand-lime">Pricing</a>
+          <a href="dashboard.html" aria-current="page" class="text-xs text-brand-lime">Dashboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <section id="auth-gate" hidden class="relative z-10 pt-40 pb-20 text-center container mx-auto px-6">
+      <p class="text-sm text-white/60">Checking your session…</p>
+    </section>
+
+    <main id="protected-content" hidden class="relative z-10 pt-36 pb-20">
+      <div class="container mx-auto px-5 sm:px-6 lg:px-12 max-w-4xl">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-8">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.28em] text-brand-lime/80 block mb-2">Member area</span>
+            <h1 class="text-3xl sm:text-4xl font-instrument-serif text-white tracking-tight">Dashboard</h1>
+            <p class="text-sm text-white/55 mt-2">Signed in as <span class="text-white" data-auth-email>—</span></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-4 py-2 rounded-full bg-brand-lime/15 border border-brand-lime/35 text-xs font-medium text-brand-lime">Dashboard</span>
+            <a id="admin-tab" hidden href="admin.html" class="px-4 py-2 rounded-full border border-white/15 text-xs font-medium text-white/75 hover:border-brand-lime/50 hover:text-brand-lime transition-colors">Admin</a>
+          </div>
+        </div>
+
+        <section class="mb-10">
+          <h2 class="text-lg font-semibold text-white mb-4">Your subscriptions</h2>
+          <div id="my-subscriptions" class="space-y-3">
+            <p class="text-sm text-white/50 py-6 text-center">Loading…</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-white mb-1">Connect your broker account</h2>
+          <p class="text-sm text-white/55 mb-5">Unlocked after our desk verifies your payment.</p>
+          <div id="broker-section">
+            <p class="text-sm text-white/50 py-6 text-center">Loading…</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 py-8">
+      <div class="container mx-auto px-5 sm:px-6 lg:px-12 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="index.html#home" class="text-sm font-semibold text-white">FalconPips <span class="text-brand-lime">AI</span></a>
+        <div class="flex items-center gap-5 text-xs text-white/55">
+          <a href="index.html#home" class="hover:text-brand-lime transition-colors">Home</a>
+          <a href="pricing.html" class="hover:text-brand-lime transition-colors">Pricing</a>
+          <a href="account-management.html" class="hover:text-brand-lime transition-colors">Account Management</a>
+        </div>
+        <p class="text-[11px] text-white/40">Trading involves risk. Past performance does not guarantee future results.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

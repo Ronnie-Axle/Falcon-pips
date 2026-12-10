@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,8 +20,8 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              serif: ["Instrument Serif", "serif"],
+              sans: ["Open Sans", "sans-serif"],
+              serif: ["Montserrat", "sans-serif"],
               mono: ["JetBrains Mono", "monospace"],
             },
             colors: {
@@ -42,12 +42,12 @@
         min-height: 100%;
         background: #0b1405;
         color: #fff;
-        font-family: "Inter", sans-serif;
+        font-family: "Open Sans", sans-serif;
         -webkit-font-smoothing: antialiased;
       }
 
       .font-instrument-serif {
-        font-family: "Instrument Serif", serif;
+        font-family: "Montserrat", sans-serif;
       }
 
       .grid-bg {
@@ -101,6 +101,7 @@
         </a>
         <div class="hidden md:flex items-center gap-5">
           <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Home</a>
+          <a href="dashboard.html" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Dashboard</a>
           <a href="account-management.html" aria-current="page" class="text-xs text-brand-lime">Account Management</a>
           <a href="index.html#pricing" class="text-xs text-white/70 hover:text-brand-lime transition-colors">Plans</a>
         </div>
@@ -110,12 +111,13 @@
             <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Sign Up</a>
           </div>
           <div data-authenticated hidden class="flex items-center gap-2">
-            <a href="index.html#home" class="hidden sm:inline-flex text-xs text-white/75 hover:text-brand-lime px-2 py-2 transition-colors">Home</a>
+            <a href="dashboard.html" class="hidden sm:inline-flex text-xs text-white/75 hover:text-brand-lime px-2 py-2 transition-colors">Dashboard</a>
             <button type="button" data-auth-logout class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Log Out</button>
           </div>
         </div>
         <div class="md:hidden w-full flex items-center justify-center gap-5 border-t border-white/10 pt-2">
           <a href="index.html#home" class="text-xs text-white/70 hover:text-brand-lime">Home</a>
+          <a href="dashboard.html" class="text-xs text-white/70 hover:text-brand-lime">Dashboard</a>
           <a href="account-management.html" aria-current="page" class="text-xs text-brand-lime">Account Management</a>
           <a href="index.html#pricing" class="text-xs text-white/70 hover:text-brand-lime">Plans</a>
         </div>

@@ -12,13 +12,15 @@ import {
 
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+import { ENV } from "./env.generated.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyASw0vIch5mrkgwsrhE8rzDjev9OOB4_3g",
-  authDomain: "falcon-pips.firebaseapp.com",
-  projectId: "falcon-pips",
-  storageBucket: "falcon-pips.firebasestorage.app",
-  messagingSenderId: "777091193946",
-  appId: "1:777091193946:web:2a10e88db7e44563948c63",
+  apiKey: ENV.FIREBASE_API_KEY,
+  authDomain: ENV.FIREBASE_AUTH_DOMAIN,
+  projectId: ENV.FIREBASE_PROJECT_ID,
+  storageBucket: ENV.FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: ENV.FIREBASE_MESSAGING_SENDER_ID,
+  appId: ENV.FIREBASE_APP_ID,
 };
 
 export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
