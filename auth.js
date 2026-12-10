@@ -2,10 +2,12 @@ import { auth, db, authPersistenceReady } from "./firebase.js";
 import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -21,6 +23,42 @@ const signupForm = document.getElementById("signup-form");
 const isAuthPage = document.body.dataset.authPage === "true";
 const isProtectedPage = document.body.dataset.authProtected === "true";
 let authRequestInProgress = false;
+
+/**
+ * Detect iOS Safari (including iPadOS) where popup-based auth is unreliable.
+ * Returns true for iOS Safari, false for other browsers including Chrome on iOS.
+ */
+function isIOSSafari() {
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua);
+  const isSafari = /^((?!chrome|android).)*safari/i.test(ua); // Safari but not Chrome on iOS
+  return isIOS && isSafari;
+}
+
+/**
+ * Handle the redirect result from signInWithRedirect.
+ * This must be called on page load to complete the OAuth flow.
+ */
+async function handleRedirectResult() {
+  try {
+    const result = await getRedirectResult(auth);
+    if (result) {
+      // User signed in via redirect - ensure profile exists
+      await ensureUserProfile(result.user);
+      // Redirect to home page (or intended destination)
+      window.location.assign("index.html");
+    }
+  } catch (error) {
+    // Don't show error for user-cancelled redirects
+    if (error.code !== "auth/cancelled-popup-request" && error.code !== "auth/popup-closed-by-user") {
+      const notice = getMessageTarget();
+      showMessage(notice, getErrorMessage(error), "error");
+    }
+  }
+}
+
+// Handle redirect result immediately on page load (before other auth logic)
+handleRedirectResult();
 
 const errorMessages = {
   "auth/account-exists-with-different-credential":
@@ -235,12 +273,29 @@ async function handleGoogleSignIn() {
   try {
     await waitForAuthReady();
     authRequestInProgress = true;
-    const credential = await signInWithPopup(auth, new GoogleAuthProvider());
-    await ensureUserProfile(credential.user);
-    window.location.assign("index.html");
+
+    const provider = new GoogleAuthProvider();
+    // Add recommended OAuth scopes
+    provider.addScope("email");
+    provider.addScope("profile");
+
+    if (isIOSSafari()) {
+      // On iOS Safari, use redirect flow to avoid popup blocking
+      await signInWithRedirect(auth, provider);
+      // Page will unload; handleRedirectResult() on reload completes the flow
+      return;
+    } else {
+      // On desktop and other mobile browsers, use popup
+      const credential = await signInWithPopup(auth, provider);
+      await ensureUserProfile(credential.user);
+      window.location.assign("index.html");
+    }
   } catch (error) {
     authRequestInProgress = false;
-    if (error && error.code === "auth/popup-closed-by-user") return;
+    // Don't show error for user-cancelled popups/redirects
+    if (error.code === "auth/popup-closed-by-user" || error.code === "auth/cancelled-popup-request") {
+      return;
+    }
     showMessage(notice, getErrorMessage(error), "error");
   }
 }

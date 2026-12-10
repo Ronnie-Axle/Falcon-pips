@@ -247,14 +247,31 @@ function bindCopyButtons(root) {
   root.querySelectorAll("[data-copy]").forEach((button) => {
     button.addEventListener("click", async () => {
       const value = button.getAttribute("data-copy");
+      let copied = false;
+      // Try modern clipboard API first
       try {
         await navigator.clipboard.writeText(value);
+        copied = true;
       } catch (error) {
-        /* clipboard may be unavailable */
+        // Fallback for iOS Safari Private Browsing and other restricted contexts
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = value;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (fallbackError) {
+          copied = false;
+        }
       }
       const previous = button.innerHTML;
-      button.innerHTML =
-        '<svg class="w-3.5 h-3.5 text-brand-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>';
+      button.innerHTML = copied
+        ? '<svg class="w-3.5 h-3.5 text-brand-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>'
+        : '<svg class="w-3.5 h-3.5 text-brand-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6l-12 12"/></svg>';
       window.setTimeout(() => {
         button.innerHTML = previous;
       }, 1600);

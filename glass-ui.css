@@ -12,6 +12,65 @@
   --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --vt-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --vt-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* iOS Safe Area Insets - fallback values for browsers without env() support */
+  --safe-top: env(safe-area-inset-top, 0);
+  --safe-right: env(safe-area-inset-right, 0);
+  --safe-bottom: env(safe-area-inset-bottom, 0);
+  --safe-left: env(safe-area-inset-left, 0);
+}
+
+/* Dynamic viewport height (dvh) fallback for iOS Safari address bar */
+/* Use 100dvh where supported, fallback to 100vh */
+@supports (height: 100dvh) {
+  .min-h-dvh {
+    min-height: 100dvh;
+  }
+}
+
+@supports not (height: 100dvh) {
+  .min-h-dvh {
+    min-height: 100vh;
+  }
+}
+
+/* Helper classes for safe area padding */
+.safe-top {
+  padding-top: var(--safe-top);
+}
+.safe-bottom {
+  padding-bottom: var(--safe-bottom);
+}
+.safe-left {
+  padding-left: var(--safe-left);
+}
+.safe-right {
+  padding-right: var(--safe-right);
+}
+.safe-horizontal {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.safe-vertical {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+.safe-all {
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+/* Fixed positioning that respects safe areas */
+.fixed-safe-top {
+  top: var(--safe-top);
+}
+.fixed-safe-bottom {
+  bottom: var(--safe-bottom);
+}
+.fixed-safe-left {
+  left: var(--safe-left);
+}
+.fixed-safe-right {
+  right: var(--safe-right);
 }
 
 /* Ambient light that the glass refracts. Sits behind <main>. */
@@ -693,5 +752,136 @@
 
   .vt-cta-shine {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   iOS Safari / Mobile Compatibility Fixes
+   ========================================================================== */
+
+/* Backdrop-filter fallback for browsers without support (including iOS < 13) */
+/* Provides solid background fallback when backdrop-filter is unavailable */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .vt-card,
+  .vt-panel,
+  .glass-card {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(13, 43, 32, 0.92) 100%
+    ) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Mask-image fallback for gradient masks that don't work on iOS Safari */
+/* The .grid-bg and similar gradient masks fall back to solid fade */
+@supports not ((-webkit-mask-image: linear-gradient(black, transparent)) or (mask-image: linear-gradient(black, transparent))) {
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(7, 29, 22, 0) 0%, rgba(7, 29, 22, 0.8) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Overflow: clip fallback for .vt-odo (odometer) - not supported in iOS < 16.4 */
+.vt-odo {
+  overflow: hidden; /* Fallback for older iOS */
+  overflow: clip;   /* Modern browsers */
+}
+
+/* Mobile optimizations: reduce expensive effects on small screens and touch devices */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  /* Reduce backdrop-filter blur radius on mobile to improve performance */
+  .vt-card {
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  .vt-panel {
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
+  }
+
+  .glass-card {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  /* Disable conic gradient rim animation on mobile (GPU intensive) */
+  .vt-rim i {
+    animation: none !important;
+    opacity: 0.3;
+  }
+
+  .vt-slot:hover .vt-rim,
+  .vt-slot.is-popular .vt-rim {
+    opacity: 0.5;
+  }
+
+  /* Disable glare effect on mobile (mix-blend-mode + transform is expensive) */
+  .vt-glare {
+    display: none;
+  }
+
+  /* Simplify box-shadows on mobile */
+  .vt-card {
+    box-shadow:
+      inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.42),
+      inset -1px -1px 0 rgba(255, 255, 255, 0.1),
+      0 20px 40px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  .vt-panel {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 32px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  .glass-card {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* iOS Safari specific: prevent momentum scrolling issues on fixed elements */
+@supports (-webkit-touch-callout: none) {
+  .fixed, .fixed-safe-top, .fixed-safe-bottom {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+}
+
+/* Ensure text remains readable when backdrop-filter falls back */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .vt-card *,
+  .vt-panel *,
+  .glass-card * {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Prevent iOS Safari from zooming on form focus (16px minimum font-size) */
+@media screen and (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Smooth scrolling fallback for iOS */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

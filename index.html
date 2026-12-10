@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth overflow-x-hidden">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>FalconPips AI | AI Forex Trading Signals, Bots &amp; Market Analysis</title>
     <meta
@@ -117,6 +117,19 @@
           black 35%,
           transparent 100%
         );
+        /* Fallback for browsers without mask-image support */
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          radial-gradient(circle at center, transparent 35%, rgba(7, 29, 22, 0.8) 100%);
       }
 
       .glass-card {
@@ -276,7 +289,7 @@
 
     <!-- Navigation: Pill Shaped & Floating (matching index.html architecture) -->
     <header
-      class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl"
+      class="fixed safe-top left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl"
     >
       <nav
         aria-label="Primary Navigation"
@@ -766,7 +779,7 @@
       <!-- ===================================================== -->
       <section
         id="home"
-        class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden"
+        class="relative min-h-dvh flex items-center justify-center pt-28 pb-16 overflow-hidden"
       >
         <!-- Signature Animated Financial Candlestick Canvas (Replaces Earth completely) -->
         <div
@@ -4012,12 +4025,14 @@
         var ctaCanvas = document.getElementById("cta-candlestick-canvas");
 
         var engines = [];
+        var isMobile = window.innerWidth < 768;
+
         var heroEngine = heroCanvas
           ? new CandlestickEngine(heroCanvas, {
               basePrice: 1.0842,
               volatility: 0.0024,
               decimals: 4,
-              showParticles: true,
+              showParticles: !isMobile,
               showGridLabels: true,
               scrollParallax: true,
               opacityMultiplier: 0.72,
@@ -4041,7 +4056,7 @@
               basePrice: 2342.5,
               volatility: 6.4,
               decimals: 1,
-              showParticles: true,
+              showParticles: !isMobile,
               showGridLabels: false,
               scrollParallax: true,
               opacityMultiplier: 0.6,
@@ -4052,18 +4067,55 @@
         if (dashEngine) engines.push(dashEngine);
         if (ctaEngine) engines.push(ctaEngine);
 
-        // Single optimized rAF loop
+        // Track visibility of each canvas to pause off-screen engines (iOS Safari optimization)
+        var engineVisibility = new Map();
+        engines.forEach(function(engine) {
+          engineVisibility.set(engine, true);
+        });
+
+        // IntersectionObserver to pause engines when off-screen (saves battery/CPU on iOS)
+        var canvasObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            engines.forEach(function(engine) {
+              if (engine.canvas === entry.target) {
+                engineVisibility.set(engine, entry.isIntersecting);
+              }
+            });
+          });
+        }, { rootMargin: "100px", threshold: 0.1 });
+
+        engines.forEach(function(engine) {
+          canvasObserver.observe(engine.canvas);
+        });
+
+        // Single optimized rAF loop with visibility checks
         function renderLoop() {
+          var anyVisible = false;
           for (var i = 0; i < engines.length; i++) {
-            engines[i].stepSimulation();
-            engines[i].draw();
+            var engine = engines[i];
+            if (engineVisibility.get(engine)) {
+              engine.stepSimulation();
+              engine.draw();
+              anyVisible = true;
+            }
           }
-          if (!prefersReducedMotion) {
+          // Only continue rAF if at least one engine is visible
+          if (!prefersReducedMotion && anyVisible) {
             requestAnimationFrame(renderLoop);
+          } else if (!prefersReducedMotion) {
+            // Schedule a check to restart when engines become visible again
+            setTimeout(renderLoop, 1000);
           }
         }
 
         renderLoop();
+
+        // Pause/resume on visibility change (tab switching)
+        document.addEventListener("visibilitychange", function() {
+          if (!document.hidden) {
+            renderLoop();
+          }
+        });
 
         window.addEventListener("resize", function () {
           for (var i = 0; i < engines.length; i++) {
@@ -4486,24 +4538,33 @@
 
         var copyStatus = document.getElementById("payment-copy-status");
         document.querySelectorAll(".copy-payment-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
+          btn.addEventListener("click", async function () {
             var value = btn.getAttribute("data-copy");
             if (!value || !copyStatus) return;
-            if (!navigator.clipboard || !navigator.clipboard.writeText) {
-              copyStatus.textContent =
-                "Copy is unavailable in this browser. Select and copy the payment details manually.";
-              return;
+            var copied = false;
+            // Try modern clipboard API first
+            try {
+              await navigator.clipboard.writeText(value);
+              copied = true;
+            } catch (error) {
+              // Fallback for iOS Safari Private Browsing and other restricted contexts
+              try {
+                var ta = document.createElement("textarea");
+                ta.value = value;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                copied = document.execCommand("copy");
+                document.body.removeChild(ta);
+              } catch (fallbackError) {
+                copied = false;
+              }
             }
-            navigator.clipboard.writeText(value).then(
-              function () {
-                copyStatus.textContent =
-                  "Copied. Verify the recipient and payment network before sending.";
-              },
-              function () {
-                copyStatus.textContent =
-                  "Copy failed. Select and copy the payment details manually.";
-              },
-            );
+            copyStatus.textContent = copied
+              ? "Copied. Verify the recipient and payment network before sending."
+              : "Copy failed. Select and copy the payment details manually.";
           });
         });
       })();
