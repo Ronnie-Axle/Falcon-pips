@@ -31,19 +31,19 @@
             },
             colors: {
               brand: {
-                primary: "#0B1405",
-                midnight: "#0B1405",
+                primary: "#071d16",
+                midnight: "#071d16",
                 white: "#FFFFFF",
-                lime: "#C7F45B",
-                dark: "#0B1405",
-                panel: "#101C08",
+                lime: "#2e7d58",
+                dark: "#071d16",
+                panel: "#0d2b20",
                 rose: "#FB7185",
                 sky: "#38BDF8",
               },
             },
             backgroundImage: {
               "radial-glow":
-                "radial-gradient(circle at 70% 50%, rgba(199, 244, 91, 0.14) 0%, rgba(11, 20, 5, 0) 60%)",
+                "radial-gradient(circle at 70% 50%, rgba(46, 125, 88, 0.14) 0%, rgba(7, 29, 22, 0) 60%)",
             },
           },
         },
@@ -52,15 +52,15 @@
 
     <style>
       :root {
-        --bg-primary: #0b1405;
-        --bg-panel: #101c08;
+        --bg-primary: #071d16;
+        --bg-panel: #0d2b20;
         --text-white: #ffffff;
-        --accent-lime: #c7f45b;
+        --accent-lime: #2e7d58;
       }
 
       html,
       body {
-        background-color: #0b1405;
+        background-color: #071d16;
         color: #ffffff;
         font-family: "Open Sans", sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -100,7 +100,7 @@
         background: linear-gradient(
           180deg,
           rgba(255, 255, 255, 0.035) 0%,
-          rgba(16, 28, 8, 0.72) 100%
+          rgba(13, 43, 32, 0.72) 100%
         );
         border: 1px solid rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(18px);
@@ -119,10 +119,10 @@
 
       .glass-card-hover:hover {
         transform: translateY(-4px);
-        border-color: rgba(199, 244, 91, 0.38);
+        border-color: rgba(46, 125, 88, 0.38);
         box-shadow:
           0 28px 70px rgba(0, 0, 0, 0.5),
-          0 0 30px rgba(199, 244, 91, 0.08);
+          0 0 30px rgba(46, 125, 88, 0.08);
       }
 
       /* Animated Nav Underline */
@@ -138,7 +138,7 @@
         bottom: -2px;
         width: 100%;
         height: 1.5px;
-        background-color: #c7f45b;
+        background-color: #2e7d58;
         transform: scaleX(0);
         transform-origin: right;
         transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
@@ -194,7 +194,7 @@
         background: linear-gradient(
           90deg,
           rgba(255, 255, 255, 0.08) 0%,
-          rgba(199, 244, 91, 0.65) 50%,
+          rgba(46, 125, 88, 0.65) 50%,
           rgba(255, 255, 255, 0.08) 100%
         );
         background-size: 200% 100%;
@@ -223,7 +223,7 @@
       }
 
       ::-webkit-scrollbar-track {
-        background: #0b1405;
+        background: #071d16;
       }
 
       ::-webkit-scrollbar-thumb {
@@ -232,13 +232,13 @@
       }
 
       ::-webkit-scrollbar-thumb:hover {
-        background: rgba(199, 244, 91, 0.45);
+        background: rgba(46, 125, 88, 0.45);
       }
     </style>
   </head>
 
   <body
-    class="min-h-screen overflow-x-hidden bg-brand-midnight text-brand-white selection:bg-brand-lime selection:text-brand-midnight relative w-full"
+    class="min-h-screen overflow-x-hidden bg-brand-midnight text-brand-white selection:bg-brand-lime selection:text-white relative w-full"
   >
     <!-- Global Subtle Grid Overlay -->
     <div
@@ -252,7 +252,7 @@
     >
       <nav
         aria-label="Primary Navigation"
-        class="flex items-center justify-between bg-[#0B1405]/80 ring-1 ring-white/10 rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+        class="flex items-center justify-between bg-[#071d16]/80 ring-1 ring-white/10 rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
       >
         <!-- Left: FalconPips AI Logo -->
         <a
@@ -272,7 +272,7 @@
             >
               <path
                 d="M6 5v14M6 8v8"
-                stroke="#C7F45B"
+                stroke="#2e7d58"
                 stroke-width="1.6"
                 stroke-linecap="round"
               />
@@ -282,7 +282,7 @@
                 width="3.6"
                 height="6"
                 rx="1"
-                fill="#C7F45B"
+                fill="#2e7d58"
               />
               <path
                 d="M12 3v18"
@@ -301,7 +301,7 @@
               />
               <path
                 d="M18 6v12"
-                stroke="#C7F45B"
+                stroke="#2e7d58"
                 stroke-width="1.6"
                 stroke-linecap="round"
               />
@@ -311,7 +311,7 @@
                 width="3.6"
                 height="5.5"
                 rx="1"
-                fill="#C7F45B"
+                fill="#2e7d58"
               />
             </svg>
           </span>
@@ -378,7 +378,7 @@
               id="more-dropdown"
               role="menu"
               aria-label="More platform tools"
-              class="hidden absolute right-0 top-full mt-3 w-72 rounded-2xl bg-[#0B1405]/95 border border-white/10 ring-1 ring-white/5 backdrop-blur-xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+              class="hidden absolute right-0 top-full mt-3 w-72 rounded-2xl bg-[#071d16]/95 border border-white/10 ring-1 ring-white/5 backdrop-blur-xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
             >
               <a
                 href="dashboard.html"
@@ -534,7 +534,7 @@
             </a>
             <a
               href="signup.html"
-              class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] transition-all rounded-full px-4 py-2 shadow-[0_0_20px_rgba(199,244,91,0.25)]"
+              class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] transition-all rounded-full px-4 py-2 shadow-[0_0_20px_rgba(46,125,88,0.25)]"
             >
               <span>Sign Up</span>
             </a>
@@ -557,7 +557,7 @@
             <button
               type="button"
               data-auth-logout
-              class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors"
+              class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-2 transition-colors"
             >
               Log Out
             </button>
@@ -601,7 +601,7 @@
       <!-- Mobile Navigation Drawer -->
       <div
         id="mobile-nav-drawer"
-        class="hidden lg:hidden mt-2 rounded-2xl bg-[#0B1405]/95 border border-white/10 backdrop-blur-xl p-5 shadow-2xl"
+        class="hidden lg:hidden mt-2 rounded-2xl bg-[#071d16]/95 border border-white/10 backdrop-blur-xl p-5 shadow-2xl"
       >
         <div class="flex flex-col gap-3">
           <a
@@ -688,7 +688,7 @@
             </a>
             <a
               href="signup.html"
-              class="mobile-nav-link flex-1 text-center text-xs font-semibold text-brand-midnight bg-brand-lime rounded-full py-2.5"
+              class="mobile-nav-link flex-1 text-center text-xs font-semibold text-white bg-brand-lime rounded-full py-2.5"
             >
               Sign Up
             </a>
@@ -704,7 +704,7 @@
             ></span>
             <a
               href="dashboard.html"
-              class="mobile-nav-link text-center text-xs font-semibold text-brand-midnight bg-brand-lime rounded-full py-2.5"
+              class="mobile-nav-link text-center text-xs font-semibold text-white bg-brand-lime rounded-full py-2.5"
             >
               My Dashboard
             </a>
@@ -717,7 +717,7 @@
             <button
               type="button"
               data-auth-logout
-              class="text-xs font-semibold text-brand-midnight bg-brand-lime rounded-full py-2.5"
+              class="text-xs font-semibold text-white bg-brand-lime rounded-full py-2.5"
             >
               Log Out
             </button>
@@ -728,7 +728,7 @@
 
     <p
       data-auth-message
-      class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-[60] max-w-[92vw] rounded-xl border border-brand-rose/30 bg-[#0B1405]/95 px-5 py-3 text-xs text-brand-rose shadow-xl"
+      class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-[60] max-w-[92vw] rounded-xl border border-brand-rose/30 bg-[#071d16]/95 px-5 py-3 text-xs text-brand-rose shadow-xl"
       role="status"
       aria-live="polite"
     ></p>
@@ -749,18 +749,18 @@
             id="hero-candlestick-canvas"
             class="w-full h-full block"
           ></canvas>
-          <!-- Dark Scrims to preserve text readability & 70% #0B1405 dominance -->
+          <!-- Dark Scrims to preserve text readability & 70% #071d16 dominance -->
           <div
-            class="absolute inset-0 bg-gradient-to-b from-[#0B1405]/85 via-[#0B1405]/55 to-[#0B1405]"
+            class="absolute inset-0 bg-gradient-to-b from-[#071d16]/85 via-[#071d16]/55 to-[#071d16]"
           ></div>
           <div
-            class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(11,20,5,0.72)_0%,rgba(11,20,5,0.28)_55%,rgba(11,20,5,0.9)_100%)]"
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(7,29,22,0.72)_0%,rgba(7,29,22,0.28)_55%,rgba(7,29,22,0.9)_100%)]"
           ></div>
         </div>
 
         <!-- Subtle Simulated Chart Watermark Tag (top-right inside hero) -->
         <div
-          class="hidden md:flex items-center gap-2 absolute top-24 right-8 z-10 px-3 py-1 rounded-full bg-[#0B1405]/70 border border-white/10 backdrop-blur-md"
+          class="hidden md:flex items-center gap-2 absolute top-24 right-8 z-10 px-3 py-1 rounded-full bg-[#071d16]/70 border border-white/10 backdrop-blur-md"
         >
           <span
             class="w-1.5 h-1.5 rounded-full bg-brand-lime animate-pulse"
@@ -776,7 +776,7 @@
         >
           <!-- Eyebrow -->
           <div
-            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1405]/70 backdrop-blur-md px-3.5 py-1.5 mb-7 reveal is-visible"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#071d16]/70 backdrop-blur-md px-3.5 py-1.5 mb-7 reveal is-visible"
           >
             <span class="relative flex h-2 w-2">
               <span
@@ -798,7 +798,7 @@
           >
             Trade Smarter.<br />
             <span
-              class="bg-gradient-to-r from-[#FFFFFF] via-[#C7F45B] to-[#8EE84B] bg-clip-text text-transparent"
+              class="bg-gradient-to-r from-[#FFFFFF] via-[#2e7d58] to-[#4ec08b] bg-clip-text text-transparent"
               >See the Market Differently.</span
             >
           </h1>
@@ -819,7 +819,7 @@
             <a
               data-auth-anonymous
               href="#platform"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-lime hover:bg-[#d3f77a] text-brand-midnight font-semibold text-sm rounded-full px-7 py-3.5 transition-all shadow-[0_0_28px_rgba(199,244,91,0.28)] hover:shadow-[0_0_34px_rgba(199,244,91,0.45)] group"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-lime hover:bg-[#256547] text-white font-semibold text-sm rounded-full px-7 py-3.5 transition-all shadow-[0_0_28px_rgba(46,125,88,0.28)] hover:shadow-[0_0_34px_rgba(46,125,88,0.45)] group"
             >
               <span>Explore the Platform</span>
               <svg
@@ -840,7 +840,7 @@
               data-authenticated
               hidden
               href="dashboard.html"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-lime hover:bg-[#d3f77a] text-brand-midnight font-semibold text-sm rounded-full px-7 py-3.5 transition-all shadow-[0_0_28px_rgba(199,244,91,0.28)] hover:shadow-[0_0_34px_rgba(199,244,91,0.45)] group"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-lime hover:bg-[#256547] text-white font-semibold text-sm rounded-full px-7 py-3.5 transition-all shadow-[0_0_28px_rgba(46,125,88,0.28)] hover:shadow-[0_0_34px_rgba(46,125,88,0.45)] group"
             >
               <span>Open Your Dashboard</span>
               <svg
@@ -917,7 +917,7 @@
               </div>
               <a
                 href="dashboard.html"
-                class="inline-flex items-center gap-2 bg-brand-lime hover:bg-[#d3f77a] text-brand-midnight font-semibold text-sm rounded-full px-6 py-3 transition-all group"
+                class="inline-flex items-center gap-2 bg-brand-lime hover:bg-[#256547] text-white font-semibold text-sm rounded-full px-6 py-3 transition-all group"
               >
                 <span>Open dashboard</span>
                 <svg
@@ -1411,7 +1411,7 @@
           <div class="glass-card rounded-3xl overflow-hidden reveal">
             <!-- Top Toolbar -->
             <div
-              class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0B1405]/60"
+              class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-white/10 bg-[#071d16]/60"
             >
               <!-- Currency Pair Selector -->
               <div
@@ -1422,7 +1422,7 @@
                 <button
                   type="button"
                   data-pair="EUR/USD"
-                  class="pair-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all bg-brand-lime text-brand-midnight"
+                  class="pair-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all bg-brand-lime text-white"
                 >
                   EUR/USD
                 </button>
@@ -1534,7 +1534,7 @@
 
                 <!-- Canvas Container -->
                 <div
-                  class="relative w-full h-[300px] sm:h-[360px] rounded-2xl bg-[#0B1405]/80 border border-white/10 overflow-hidden"
+                  class="relative w-full h-[300px] sm:h-[360px] rounded-2xl bg-[#071d16]/80 border border-white/10 overflow-hidden"
                 >
                   <canvas
                     id="dashboard-candlestick-canvas"
@@ -1545,7 +1545,7 @@
 
               <!-- Right: Market Analysis & Levels Panel -->
               <div
-                class="lg:col-span-4 p-5 sm:p-7 flex flex-col justify-between gap-6 bg-[#0B1405]/35"
+                class="lg:col-span-4 p-5 sm:p-7 flex flex-col justify-between gap-6 bg-[#071d16]/35"
               >
                 <!-- Market Sentiment -->
                 <div>
@@ -1698,7 +1698,7 @@
               <!-- Step 01 -->
               <div class="glass-card rounded-2xl p-7 reveal">
                 <div
-                  class="w-12 h-12 rounded-full bg-[#0B1405] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(199,244,91,0.18)]"
+                  class="w-12 h-12 rounded-full bg-[#071d16] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(46,125,88,0.18)]"
                 >
                   01
                 </div>
@@ -1714,7 +1714,7 @@
               <!-- Step 02 -->
               <div class="glass-card rounded-2xl p-7 reveal">
                 <div
-                  class="w-12 h-12 rounded-full bg-[#0B1405] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(199,244,91,0.18)]"
+                  class="w-12 h-12 rounded-full bg-[#071d16] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(46,125,88,0.18)]"
                 >
                   02
                 </div>
@@ -1728,7 +1728,7 @@
               <!-- Step 03 -->
               <div class="glass-card rounded-2xl p-7 reveal">
                 <div
-                  class="w-12 h-12 rounded-full bg-[#0B1405] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(199,244,91,0.18)]"
+                  class="w-12 h-12 rounded-full bg-[#071d16] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(46,125,88,0.18)]"
                 >
                   03
                 </div>
@@ -1742,7 +1742,7 @@
               <!-- Step 04 -->
               <div class="glass-card rounded-2xl p-7 reveal">
                 <div
-                  class="w-12 h-12 rounded-full bg-[#0B1405] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(199,244,91,0.18)]"
+                  class="w-12 h-12 rounded-full bg-[#071d16] border border-brand-lime/50 flex items-center justify-center font-mono text-sm font-semibold text-brand-lime mb-6 shadow-[0_0_20px_rgba(46,125,88,0.18)]"
                 >
                   04
                 </div>
@@ -1854,7 +1854,7 @@
                 </ul>
 
                 <div
-                  class="rounded-xl bg-[#0B1405]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
+                  class="rounded-xl bg-[#071d16]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
                 >
                   <p class="text-white/75">
                     <span class="text-white/45 font-mono">Intended user:</span>
@@ -1877,7 +1877,7 @@
                 <button
                   type="button"
                   data-solution="ai-predictions"
-                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime transition-colors rounded-full px-4 py-2"
+                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime hover:text-white transition-colors rounded-full px-4 py-2"
                 >
                   Learn More
                 </button>
@@ -1922,7 +1922,7 @@
                 </ul>
 
                 <div
-                  class="rounded-xl bg-[#0B1405]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
+                  class="rounded-xl bg-[#071d16]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
                 >
                   <p class="text-white/75">
                     <span class="text-white/45 font-mono">Intended user:</span>
@@ -1947,7 +1947,7 @@
                 <button
                   type="button"
                   data-solution="forex-signals"
-                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime transition-colors rounded-full px-4 py-2"
+                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime hover:text-white transition-colors rounded-full px-4 py-2"
                 >
                   Learn More
                 </button>
@@ -1992,7 +1992,7 @@
                 </ul>
 
                 <div
-                  class="rounded-xl bg-[#0B1405]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
+                  class="rounded-xl bg-[#071d16]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
                 >
                   <p class="text-white/75">
                     <span class="text-white/45 font-mono">Intended user:</span>
@@ -2022,7 +2022,7 @@
                 <button
                   type="button"
                   data-solution="trading-bots"
-                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime transition-colors rounded-full px-4 py-2"
+                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime hover:text-white transition-colors rounded-full px-4 py-2"
                 >
                   Learn More
                 </button>
@@ -2067,7 +2067,7 @@
                 </ul>
 
                 <div
-                  class="rounded-xl bg-[#0B1405]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
+                  class="rounded-xl bg-[#071d16]/70 border border-white/10 p-3.5 text-xs space-y-1.5 mb-6"
                 >
                   <p class="text-white/75">
                     <span class="text-white/45 font-mono">Intended user:</span>
@@ -2092,7 +2092,7 @@
                 <button
                   type="button"
                   data-solution="managed-accounts"
-                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime transition-colors rounded-full px-4 py-2"
+                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-white hover:bg-brand-lime hover:text-white transition-colors rounded-full px-4 py-2"
                 >
                   Learn More
                 </button>
@@ -2150,7 +2150,7 @@
                 </div>
 
                 <div
-                  class="lg:col-span-5 rounded-xl bg-[#0B1405]/75 border border-white/10 p-4 text-xs space-y-2.5"
+                  class="lg:col-span-5 rounded-xl bg-[#071d16]/75 border border-white/10 p-4 text-xs space-y-2.5"
                 >
                   <p class="text-white/80 font-medium">
                     Application &amp; Payment Transparency
@@ -2184,7 +2184,7 @@
                 <button
                   type="button"
                   data-solution="mentorship"
-                  class="learn-more-btn text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] transition-colors rounded-full px-5 py-2"
+                  class="learn-more-btn text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] transition-colors rounded-full px-5 py-2"
                 >
                   Learn More
                 </button>
@@ -2248,7 +2248,7 @@
                   <p class="text-lg font-semibold text-white">$50<span class="text-xs font-normal text-white/55"> / month</span></p>
                   <p class="text-[10px] text-white/45">Listed subscription</p>
                 </div>
-                <button type="button" data-subscribe data-plan-kind="bot" data-plan-name="Starter Bot" data-plan-price="50" data-plan-period="monthly" class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] transition-colors rounded-full px-5 py-2.5">
+                <button type="button" data-subscribe data-plan-kind="bot" data-plan-name="Starter Bot" data-plan-price="50" data-plan-period="monthly" class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] transition-colors rounded-full px-5 py-2.5">
                   Subscribe
                 </button>
               </div>
@@ -2293,7 +2293,7 @@
                   <p class="text-lg font-semibold text-white">$100<span class="text-xs font-normal text-white/55"> / month</span></p>
                   <p class="text-[10px] text-white/45">Listed subscription</p>
                 </div>
-                <button type="button" data-subscribe data-plan-kind="bot" data-plan-name="Expert Scalper Bot" data-plan-price="100" data-plan-period="monthly" class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] transition-colors rounded-full px-5 py-2.5">
+                <button type="button" data-subscribe data-plan-kind="bot" data-plan-name="Expert Scalper Bot" data-plan-price="100" data-plan-period="monthly" class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] transition-colors rounded-full px-5 py-2.5">
                   Subscribe
                 </button>
               </div>
@@ -2338,7 +2338,7 @@
                   <p class="text-lg font-semibold text-white">$150<span class="text-xs font-normal text-white/55"> / month</span></p>
                   <p class="text-[10px] text-white/45">Listed subscription</p>
                 </div>
-                <button type="button" data-subscribe data-plan-kind="bot" data-plan-name="Premium Ghost AI" data-plan-price="150" data-plan-period="monthly" class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] transition-colors rounded-full px-5 py-2.5">
+                <button type="button" data-subscribe data-plan-kind="bot" data-plan-name="Premium Ghost AI" data-plan-price="150" data-plan-period="monthly" class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] transition-colors rounded-full px-5 py-2.5">
                   Subscribe
                 </button>
               </div>
@@ -2433,7 +2433,7 @@
             <!-- 6 Reporting Dimensions (Honest Empty States) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div
-                class="rounded-2xl bg-[#0B1405]/70 border border-white/10 p-5"
+                class="rounded-2xl bg-[#071d16]/70 border border-white/10 p-5"
               >
                 <span class="text-xs font-mono text-white/50 block mb-2"
                   >Historical Signal Performance</span
@@ -2446,7 +2446,7 @@
                 >
               </div>
               <div
-                class="rounded-2xl bg-[#0B1405]/70 border border-white/10 p-5"
+                class="rounded-2xl bg-[#071d16]/70 border border-white/10 p-5"
               >
                 <span class="text-xs font-mono text-white/50 block mb-2"
                   >Winning &amp; Losing Trades</span
@@ -2459,7 +2459,7 @@
                 >
               </div>
               <div
-                class="rounded-2xl bg-[#0B1405]/70 border border-white/10 p-5"
+                class="rounded-2xl bg-[#071d16]/70 border border-white/10 p-5"
               >
                 <span class="text-xs font-mono text-white/50 block mb-2"
                   >Maximum Drawdown</span
@@ -2472,7 +2472,7 @@
                 >
               </div>
               <div
-                class="rounded-2xl bg-[#0B1405]/70 border border-white/10 p-5"
+                class="rounded-2xl bg-[#071d16]/70 border border-white/10 p-5"
               >
                 <span class="text-xs font-mono text-white/50 block mb-2"
                   >Risk-to-Reward Ratios</span
@@ -2485,7 +2485,7 @@
                 >
               </div>
               <div
-                class="rounded-2xl bg-[#0B1405]/70 border border-white/10 p-5"
+                class="rounded-2xl bg-[#071d16]/70 border border-white/10 p-5"
               >
                 <span class="text-xs font-mono text-white/50 block mb-2"
                   >Trading History</span
@@ -2498,7 +2498,7 @@
                 >
               </div>
               <div
-                class="rounded-2xl bg-[#0B1405]/70 border border-white/10 p-5"
+                class="rounded-2xl bg-[#071d16]/70 border border-white/10 p-5"
               >
                 <span class="text-xs font-mono text-white/50 block mb-2"
                   >Strategy Performance</span
@@ -2639,7 +2639,7 @@
                   >
                   <select
                     id="calc-pair"
-                    class="w-full rounded-xl bg-[#0B1405] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-lime"
+                    class="w-full rounded-xl bg-[#071d16] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-lime"
                   >
                     <option value="EUR/USD">
                       EUR/USD ($10 / pip per 1.00 lot)
@@ -2668,7 +2668,7 @@
                     min="10"
                     step="any"
                     value="1000"
-                    class="w-full rounded-xl bg-[#0B1405] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
+                    class="w-full rounded-xl bg-[#071d16] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
                   />
                 </div>
 
@@ -2685,7 +2685,7 @@
                     max="100"
                     step="0.1"
                     value="1.0"
-                    class="w-full rounded-xl bg-[#0B1405] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
+                    class="w-full rounded-xl bg-[#071d16] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
                   />
                 </div>
 
@@ -2700,7 +2700,7 @@
                     type="number"
                     step="any"
                     value="1.0850"
-                    class="w-full rounded-xl bg-[#0B1405] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
+                    class="w-full rounded-xl bg-[#071d16] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
                   />
                 </div>
 
@@ -2715,7 +2715,7 @@
                     type="number"
                     step="any"
                     value="1.0820"
-                    class="w-full rounded-xl bg-[#0B1405] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
+                    class="w-full rounded-xl bg-[#071d16] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
                   />
                 </div>
 
@@ -2730,7 +2730,7 @@
                     type="number"
                     step="any"
                     value="1.0925"
-                    class="w-full rounded-xl bg-[#0B1405] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
+                    class="w-full rounded-xl bg-[#071d16] border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-brand-lime"
                   />
                 </div>
               </form>
@@ -2744,7 +2744,7 @@
               <!-- Output Metrics -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div
-                  class="rounded-2xl bg-[#0B1405]/85 border border-white/10 p-4"
+                  class="rounded-2xl bg-[#071d16]/85 border border-white/10 p-4"
                 >
                   <span class="text-[11px] font-mono text-white/50 block mb-1"
                     >Recommended Lots</span
@@ -2756,7 +2756,7 @@
                   >
                 </div>
                 <div
-                  class="rounded-2xl bg-[#0B1405]/85 border border-white/10 p-4"
+                  class="rounded-2xl bg-[#071d16]/85 border border-white/10 p-4"
                 >
                   <span class="text-[11px] font-mono text-white/50 block mb-1"
                     >Max Risk ($)</span
@@ -2768,7 +2768,7 @@
                   >
                 </div>
                 <div
-                  class="rounded-2xl bg-[#0B1405]/85 border border-white/10 p-4"
+                  class="rounded-2xl bg-[#071d16]/85 border border-white/10 p-4"
                 >
                   <span class="text-[11px] font-mono text-white/50 block mb-1"
                     >Stop Distance</span
@@ -2780,7 +2780,7 @@
                   >
                 </div>
                 <div
-                  class="rounded-2xl bg-[#0B1405]/85 border border-white/10 p-4"
+                  class="rounded-2xl bg-[#071d16]/85 border border-white/10 p-4"
                 >
                   <span class="text-[11px] font-mono text-white/50 block mb-1"
                     >Risk : Reward</span
@@ -2887,7 +2887,7 @@
                 data-plan-name="Pro"
                 data-plan-price="50"
                 data-plan-period="monthly"
-                class="mt-auto w-full text-sm font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-3 transition-colors"
+                class="mt-auto w-full text-sm font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-3 transition-colors"
               >
                 Choose Pro
               </button>
@@ -3026,7 +3026,7 @@
             class="w-full h-full block"
           ></canvas>
           <div
-            class="absolute inset-0 bg-gradient-to-b from-[#0B1405] via-[#0B1405]/45 to-[#0B1405]"
+            class="absolute inset-0 bg-gradient-to-b from-[#071d16] via-[#071d16]/45 to-[#071d16]"
           ></div>
         </div>
 
@@ -3054,7 +3054,7 @@
             >
               <a
                 href="#pricing"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-[#d3f77a] text-brand-midnight font-semibold text-sm rounded-full px-8 py-3.5 transition-all shadow-[0_0_28px_rgba(199,244,91,0.3)]"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-[#256547] text-white font-semibold text-sm rounded-full px-8 py-3.5 transition-all shadow-[0_0_28px_rgba(46,125,88,0.3)]"
               >
                 <span>View Plans</span>
                 <svg
@@ -3086,7 +3086,7 @@
     <!-- SECTION 9 — FOOTER (Preserving index.html Structure)  -->
     <!-- ===================================================== -->
     <footer
-      class="lg:px-12 flex flex-col z-10 overflow-hidden bg-[#0B1405] w-full border-t pt-14 pr-6 pb-12 pl-6 relative items-center border-white/10"
+      class="lg:px-12 flex flex-col z-10 overflow-hidden bg-[#071d16] w-full border-t pt-14 pr-6 pb-12 pl-6 relative items-center border-white/10"
     >
       <div
         class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:100px_200px] [mask-image:linear-gradient(to_bottom,transparent,black_20%)] pointer-events-none"
@@ -3115,7 +3115,7 @@
                   width="3.6"
                   height="6"
                   rx="1"
-                  fill="#C7F45B"
+                  fill="#2e7d58"
                 />
                 <rect
                   x="10.2"
@@ -3131,7 +3131,7 @@
                   width="3.6"
                   height="5.5"
                   rx="1"
-                  fill="#C7F45B"
+                  fill="#2e7d58"
                 />
               </svg>
             </span>
@@ -3376,7 +3376,7 @@
           <a
             id="modal-cta"
             href="#pricing"
-            class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] px-5 py-2.5 rounded-full"
+            class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] px-5 py-2.5 rounded-full"
           >
             View Plans
           </a>
@@ -3733,7 +3733,7 @@
           // 2. Floating market-data particles
           for (var p = 0; p < this.particles.length; p++) {
             var pt = this.particles[p];
-            ctx.fillStyle = "rgba(199, 244, 91, " + pt.alpha * op + ")";
+            ctx.fillStyle = "rgba(46, 125, 88, " + pt.alpha * op + ")";
             ctx.beginPath();
             ctx.arc(pt.x * w, pt.y * h, pt.r, 0, Math.PI * 2);
             ctx.fill();
@@ -3759,7 +3759,7 @@
             var bgHeight = Math.max(3, Math.abs(byClose - byOpen));
             ctx.fillStyle =
               bgc.close >= bgc.open
-                ? "rgba(199, 244, 91, " + 0.06 * op + ")"
+                ? "rgba(46, 125, 88, " + 0.06 * op + ")"
                 : "rgba(251, 113, 133, " + 0.06 * op + ")";
             ctx.fillRect(bx, bgTop, Math.max(2, stepX * 0.52), bgHeight);
           }
@@ -3789,7 +3789,7 @@
             // Subtle volume bar along bottom
             var volH = c.volume * (padBottom * 0.55);
             ctx.fillStyle = isBull
-              ? "rgba(199, 244, 91, " + 0.14 * op + ")"
+              ? "rgba(46, 125, 88, " + 0.14 * op + ")"
               : "rgba(251, 113, 133, " + 0.13 * op + ")";
             ctx.fillRect(x, h - volH - 6, candleW, volH);
 
@@ -3797,14 +3797,14 @@
             if (c.highlighted) {
               ctx.save();
               ctx.shadowColor = isBull
-                ? "rgba(199, 244, 91, 0.55)"
+                ? "rgba(46, 125, 88, 0.55)"
                 : "rgba(251, 113, 133, 0.45)";
               ctx.shadowBlur = 12;
             }
 
             // Wick
             ctx.strokeStyle = isBull
-              ? "rgba(199, 244, 91, " + 0.75 * op + ")"
+              ? "rgba(46, 125, 88, " + 0.75 * op + ")"
               : "rgba(251, 113, 133, " + 0.75 * op + ")";
             ctx.lineWidth = 1.25;
             ctx.beginPath();
@@ -3814,7 +3814,7 @@
 
             // Body
             ctx.fillStyle = isBull
-              ? "rgba(199, 244, 91, " + 0.85 * op + ")"
+              ? "rgba(46, 125, 88, " + 0.85 * op + ")"
               : "rgba(251, 113, 133, " + 0.82 * op + ")";
             ctx.fillRect(x, bodyTop, candleW, bodyH);
 
@@ -3846,7 +3846,7 @@
             var py = yFor(latest.close);
             ctx.save();
             ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = "rgba(199, 244, 91, " + 0.5 * op + ")";
+            ctx.strokeStyle = "rgba(46, 125, 88, " + 0.5 * op + ")";
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(0, py);
@@ -3856,9 +3856,9 @@
 
             if (this.opts.showGridLabels) {
               var labelText = latest.close.toFixed(this.opts.decimals);
-              ctx.fillStyle = "#C7F45B";
+              ctx.fillStyle = "#2e7d58";
               ctx.fillRect(w - 66, py - 9, 58, 18);
-              ctx.fillStyle = "#0B1405";
+              ctx.fillStyle = "#071d16";
               ctx.font = 'bold 10px "JetBrains Mono", monospace';
               ctx.textAlign = "center";
               ctx.fillText(labelText, w - 37, py + 3.5);
@@ -4050,7 +4050,7 @@
             document.querySelectorAll(".pair-btn").forEach(function (b) {
               var selected = b === btn;
               b.classList.toggle("bg-brand-lime", selected);
-              b.classList.toggle("text-brand-midnight", selected);
+              b.classList.toggle("text-white", selected);
               b.classList.toggle("bg-white/5", !selected);
               b.classList.toggle("text-white/70", !selected);
             });

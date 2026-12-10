@@ -76,9 +76,9 @@ function injectStyles() {
     "#" + MODAL_ID + "{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,0.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}",
     "#" + MODAL_ID + ".is-open{display:flex;}",
     ".fp-checkout-card{width:100%;max-width:33rem;max-height:90vh;overflow-y:auto;position:relative;}",
-    ".field-control{width:100%;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(11,20,5,0.8);padding:0.75rem 1rem;color:#fff;font:inherit;font-size:0.875rem;}",
+    ".field-control{width:100%;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.15);background:rgba(7,29,22,0.8);padding:0.75rem 1rem;color:#fff;font:inherit;font-size:0.875rem;}",
     ".field-control::placeholder{color:rgba(255,255,255,0.32);}",
-    ".field-control:focus{outline:none;border-color:rgba(199,244,91,0.65);}",
+    ".field-control:focus{outline:none;border-color:rgba(46,125,88,0.65);}",
   ].join("");
   document.head.appendChild(style);
 }
@@ -155,7 +155,7 @@ function gateHtml() {
     '  <p class="text-sm text-white/60 mb-1"><span class="text-white font-medium">' + escapeHtml(currentPlan.name) + "</span> — " + planLabel(currentPlan) + "</p>",
     '  <p class="text-sm text-white/60 mb-6">Purchases are open to registered members only. Create your account or log in to continue.</p>',
     '  <div class="flex flex-col sm:flex-row gap-3 justify-center">',
-    '    <a href="signup.html" class="inline-flex items-center justify-center rounded-full bg-brand-lime hover:bg-[#d3f77a] text-brand-midnight text-sm font-semibold px-6 py-3 transition-colors">Create account</a>',
+    '    <a href="signup.html" class="inline-flex items-center justify-center rounded-full bg-brand-lime hover:bg-[#256547] text-white text-sm font-semibold px-6 py-3 transition-colors">Create account</a>',
     '    <a href="login.html" class="inline-flex items-center justify-center rounded-full border border-white/20 hover:border-brand-lime/50 text-white text-sm font-medium px-6 py-3 transition-colors">Log in</a>',
     "  </div>",
     "</div>",
@@ -208,7 +208,7 @@ function formHtml() {
     '      <textarea id="co-notes" name="notes" rows="2" class="field-control resize-y"></textarea>',
     "    </div>",
     '    <p data-checkout-error class="hidden text-xs text-brand-rose"></p>',
-    '    <button type="submit" class="w-full h-12 rounded-xl font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] transition-colors">I have paid — submit</button>',
+    '    <button type="submit" class="w-full h-12 rounded-xl font-semibold text-white bg-brand-lime hover:bg-[#256547] transition-colors">I have paid — submit</button>',
     "  </form>",
   ].join("");
 }

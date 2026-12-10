@@ -27,9 +27,9 @@
             },
             colors: {
               brand: {
-                midnight: "#0B1405",
+                midnight: "#071d16",
                 white: "#FFFFFF",
-                lime: "#C7F45B",
+                lime: "#2e7d58",
                 rose: "#FB7185",
               },
             },
@@ -41,7 +41,7 @@
       html,
       body {
         min-height: 100%;
-        background: #0b1405;
+        background: #071d16;
         color: #fff;
         font-family: "Open Sans", sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -61,7 +61,7 @@
       }
 
       .glass-card {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(16, 28, 8, 0.82));
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(13, 43, 32, 0.82));
         border: 1px solid rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
@@ -74,7 +74,7 @@
     <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl">
       <nav
         aria-label="Primary Navigation"
-        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#0B1405]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#071d16]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
       >
         <a href="index.html#home" class="flex items-center gap-2.5 shrink-0">
           <span class="w-8 h-8 rounded-full bg-brand-lime/15 border border-brand-lime/35 flex items-center justify-center text-brand-lime font-mono text-xs">FP</span>
@@ -88,7 +88,7 @@
         <div class="flex items-center gap-2">
           <div data-auth-anonymous class="flex items-center gap-2">
             <a href="login.html" aria-current="page" class="hidden sm:inline-flex text-xs font-medium text-brand-lime px-3 py-2">Log In</a>
-            <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Sign Up</a>
+            <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-2 transition-colors">Sign Up</a>
           </div>
           <a href="index.html#home" data-authenticated hidden class="inline-flex items-center text-xs font-medium text-white/80 hover:text-brand-lime px-3 py-2 transition-colors">Home</a>
         </div>
@@ -123,7 +123,7 @@
                 type="email"
                 autocomplete="email"
                 required
-                class="w-full rounded-xl bg-[#0B1405]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
+                class="w-full rounded-xl bg-[#071d16]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
                 placeholder="you@example.com"
               />
             </div>
@@ -135,11 +135,11 @@
                 type="password"
                 autocomplete="current-password"
                 required
-                class="w-full rounded-xl bg-[#0B1405]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
-                placeholder="Enter a demo password"
+                class="w-full rounded-xl bg-[#071d16]/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-lime/60"
+                placeholder="must be greater than 8 characters"
               />
             </div>
-            <button type="submit" class="w-full rounded-full bg-brand-lime text-brand-midnight font-semibold text-sm py-3 hover:bg-[#d3f77a] transition-colors">
+            <button type="submit" class="w-full rounded-full bg-brand-lime text-white font-semibold text-sm py-3 hover:bg-[#256547] transition-colors">
               Log In
             </button>
             <button type="button" data-password-reset class="w-full text-center text-xs text-brand-lime hover:text-white transition-colors">

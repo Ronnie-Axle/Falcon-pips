@@ -27,9 +27,9 @@
             },
             colors: {
               brand: {
-                midnight: "#0B1405",
+                midnight: "#071d16",
                 white: "#FFFFFF",
-                lime: "#C7F45B",
+                lime: "#2e7d58",
                 rose: "#FB7185",
               },
             },
@@ -41,7 +41,7 @@
       html,
       body {
         min-height: 100%;
-        background: #0b1405;
+        background: #071d16;
         color: #fff;
         font-family: "Open Sans", sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -55,31 +55,16 @@
         mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
         -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
       }
-
-      .glass-card {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(16, 28, 8, 0.82));
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      }
-
-      .glass-card-hover {
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
-      }
-
-      .glass-card-hover:hover {
-        transform: translateY(-4px);
-        border-color: rgba(199, 244, 91, 0.35);
-      }
     </style>
+    <link rel="stylesheet" href="glass-ui.css" />
   </head>
   <body class="min-h-screen overflow-x-hidden bg-brand-midnight text-brand-white">
     <div class="fixed inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
+    <div class="vt-aura fixed inset-0 pointer-events-none" aria-hidden="true"></div>
     <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl">
       <nav
         aria-label="Primary Navigation"
-        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#0B1405]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#071d16]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
       >
         <a href="index.html#home" class="flex items-center gap-2.5 shrink-0">
           <span class="w-8 h-8 rounded-full bg-brand-lime/15 border border-brand-lime/35 flex items-center justify-center text-brand-lime font-mono text-xs">FP</span>
@@ -94,11 +79,11 @@
         <div class="flex items-center gap-2">
           <div data-auth-anonymous class="flex items-center gap-2">
             <a href="login.html" class="hidden sm:inline-flex text-xs font-medium text-white/80 hover:text-brand-lime px-3 py-2 transition-colors">Log In</a>
-            <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Sign Up</a>
+            <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-2 transition-colors">Sign Up</a>
           </div>
           <div data-authenticated hidden class="flex items-center gap-2">
             <a href="account-management.html" class="hidden sm:inline-flex text-xs text-white/75 hover:text-brand-lime px-2 py-2 transition-colors">Account</a>
-            <button type="button" data-auth-logout class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Log Out</button>
+            <button type="button" data-auth-logout class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-2 transition-colors">Log Out</button>
           </div>
         </div>
         <div class="md:hidden w-full flex items-center justify-center gap-5 border-t border-white/10 pt-2">
@@ -119,47 +104,137 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16 items-stretch">
           <!-- Starter -->
-          <article class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col h-full border border-white/10">
-            <p class="text-lg font-semibold text-white">Starter</p>
-            <p class="text-sm text-white/55 mt-1 mb-5">For traders testing the waters</p>
-            <p class="text-4xl font-semibold text-white">$30<span class="text-sm font-normal text-white/55"> /mo</span></p>
-            <ul class="space-y-2.5 my-6 text-sm text-white/65">
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>AI News Predictions (live + history)</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>3 forex signals per week</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Risk calculator access</li>
-            </ul>
-            <button type="button" data-subscribe data-plan-kind="platform" data-plan-name="Starter" data-plan-price="30" data-plan-period="monthly" class="mt-auto w-full h-11 rounded-xl text-sm font-semibold text-white border border-white/20 hover:border-brand-lime/50 transition-colors">Choose Starter</button>
+          <article class="vt-slot">
+            <div class="vt-lift">
+              <div class="vt-card">
+                <div class="vt-rim" aria-hidden="true"><i></i></div>
+                <div class="vt-sheen" aria-hidden="true"></div>
+                <div class="vt-glare" aria-hidden="true"></div>
+
+                <header class="vt-head">
+                  <p class="vt-amount"><span data-price="30" data-currency="$" data-per="/ mo">$30</span></p>
+                  <h2 class="vt-name-title">Starter</h2>
+                  <p class="vt-meta">For traders testing the waters</p>
+                </header>
+
+                <hr class="vt-rule" />
+
+                <ul class="vt-feats">
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>AI News Predictions (live + history)</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>3 forex signals per week</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Risk calculator access</span>
+                  </li>
+                </ul>
+
+                <button type="button" class="vt-cta vt-cta-block" data-subscribe data-plan-kind="platform" data-plan-name="Starter" data-plan-price="30" data-plan-period="monthly">
+                  <span class="vt-cta-fill" aria-hidden="true"></span>
+                  <span class="vt-cta-shine" aria-hidden="true"></span>
+                  <span class="vt-cta-label"><span>Choose Starter</span><span>Choose Starter</span></span>
+                  <span class="vt-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </div>
+            </div>
           </article>
 
           <!-- Pro -->
-          <article class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col h-full border border-brand-lime/35">
-            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-brand-lime/15 text-brand-lime text-[11px] font-medium mb-4">Most popular</span>
-            <p class="text-lg font-semibold text-white">Pro</p>
-            <p class="text-sm text-white/55 mt-1 mb-5">Most traders start here</p>
-            <p class="text-4xl font-semibold text-white">$50<span class="text-sm font-normal text-white/55"> /mo</span></p>
-            <ul class="space-y-2.5 my-6 text-sm text-white/65">
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Daily VIP signals with full levels</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Access to 1 AI trading bot</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Dashboard trade log</li>
-            </ul>
-            <button type="button" data-subscribe data-plan-kind="platform" data-plan-name="Pro" data-plan-price="50" data-plan-period="monthly" class="mt-auto w-full h-11 rounded-xl text-sm font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] transition-colors">Choose Pro</button>
+          <article class="vt-slot is-popular">
+            <div class="vt-lift">
+              <div class="vt-card">
+                <div class="vt-rim" aria-hidden="true"><i></i></div>
+                <div class="vt-sheen" aria-hidden="true"></div>
+                <div class="vt-glare" aria-hidden="true"></div>
+                <span class="vt-pop">Most popular</span>
+
+                <header class="vt-head">
+                  <p class="vt-amount"><span data-price="50" data-currency="$" data-per="/ mo">$50</span></p>
+                  <h2 class="vt-name-title">Pro</h2>
+                  <p class="vt-meta">Most traders start here</p>
+                </header>
+
+                <hr class="vt-rule" />
+
+                <ul class="vt-feats">
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Everything in Starter</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Daily VIP signals with full levels</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Access to 1 AI trading bot</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Dashboard trade log</span>
+                  </li>
+                </ul>
+
+                <button type="button" class="vt-cta vt-cta-block" data-subscribe data-plan-kind="platform" data-plan-name="Pro" data-plan-price="50" data-plan-period="monthly">
+                  <span class="vt-cta-fill" aria-hidden="true"></span>
+                  <span class="vt-cta-shine" aria-hidden="true"></span>
+                  <span class="vt-cta-label"><span>Choose Pro</span><span>Choose Pro</span></span>
+                  <span class="vt-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </div>
+            </div>
           </article>
 
           <!-- Elite -->
-          <article class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col h-full border border-white/10">
-            <p class="text-lg font-semibold text-white">Elite</p>
-            <p class="text-sm text-white/55 mt-1 mb-5">Full desk access</p>
-            <p class="text-4xl font-semibold text-white">$120<span class="text-sm font-normal text-white/55"> /mo</span></p>
-            <ul class="space-y-2.5 my-6 text-sm text-white/65">
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Everything in Pro</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>All 4 AI trading bots</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Account management eligibility</li>
-              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Priority mentorship slots</li>
-            </ul>
-            <button type="button" data-subscribe data-plan-kind="platform" data-plan-name="Elite" data-plan-price="120" data-plan-period="monthly" class="mt-auto w-full h-11 rounded-xl text-sm font-semibold text-white border border-white/20 hover:border-brand-lime/50 transition-colors">Choose Elite</button>
+          <article class="vt-slot">
+            <div class="vt-lift">
+              <div class="vt-card">
+                <div class="vt-rim" aria-hidden="true"><i></i></div>
+                <div class="vt-sheen" aria-hidden="true"></div>
+                <div class="vt-glare" aria-hidden="true"></div>
+
+                <header class="vt-head">
+                  <p class="vt-amount"><span data-price="120" data-currency="$" data-per="/ mo">$120</span></p>
+                  <h2 class="vt-name-title">Elite</h2>
+                  <p class="vt-meta">Full desk access</p>
+                </header>
+
+                <hr class="vt-rule" />
+
+                <ul class="vt-feats">
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Everything in Pro</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>All 4 AI trading bots</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Account management eligibility</span>
+                  </li>
+                  <li class="vt-feat">
+                    <span class="vt-feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span>Priority mentorship slots</span>
+                  </li>
+                </ul>
+
+                <button type="button" class="vt-cta vt-cta-block" data-subscribe data-plan-kind="platform" data-plan-name="Elite" data-plan-price="120" data-plan-period="monthly">
+                  <span class="vt-cta-fill" aria-hidden="true"></span>
+                  <span class="vt-cta-shine" aria-hidden="true"></span>
+                  <span class="vt-cta-label"><span>Choose Elite</span><span>Choose Elite</span></span>
+                  <span class="vt-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </div>
+            </div>
           </article>
         </div>
 
@@ -171,21 +246,21 @@
           </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <article class="glass-card rounded-2xl p-5 border border-white/10">
+          <article class="vt-panel p-5">
             <p class="text-sm font-semibold text-white">Binance (ERC20)</p>
             <p class="text-[11px] text-white/55 mt-1 mb-3">Ethereum — ERC20</p>
             <code class="block break-all text-xs text-brand-lime leading-relaxed">0xa2344f4ccf2ec7358cf26cfef6449a7677baa54d</code>
             <p class="text-[11px] text-white/55 mt-2">Account name: Laasi Ezra</p>
             <button type="button" data-copy="0xa2344f4ccf2ec7358cf26cfef6449a7677baa54d" data-copy-label="Copied" class="mt-4 text-xs font-medium text-white border border-white/15 hover:border-brand-lime/40 rounded-full px-4 py-2 transition-colors">Copy address</button>
           </article>
-          <article class="glass-card rounded-2xl p-5 border border-white/10">
+          <article class="vt-panel p-5">
             <p class="text-sm font-semibold text-white">Mobile Money</p>
             <p class="text-[11px] text-white/55 mt-1 mb-3">MTN / Airtel</p>
             <code class="block text-sm text-brand-lime">0708088624</code>
             <p class="text-[11px] text-white/55 mt-2">Account name: Laasi Ezra</p>
             <button type="button" data-copy="0708088624" data-copy-label="Copied" class="mt-4 text-xs font-medium text-white border border-white/15 hover:border-brand-lime/40 rounded-full px-4 py-2 transition-colors">Copy number</button>
           </article>
-          <article class="glass-card rounded-2xl p-5 border border-white/10">
+          <article class="vt-panel p-5">
             <p class="text-sm font-semibold text-white">Bank Transfer</p>
             <p class="text-[11px] text-white/55 mt-1 mb-3">Diamond Trust Bank</p>
             <code class="block text-sm text-brand-lime">733204801</code>
@@ -212,6 +287,7 @@
     </footer>
 
     <script type="module" src="auth.js"></script>
+    <script src="glass-ui.js"></script>
     <script type="module" src="purchase.js"></script>
   </body>
 </html>

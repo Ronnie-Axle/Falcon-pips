@@ -97,7 +97,7 @@ function lockedHtml() {
     "  </div>",
     '  <h3 class="text-base font-semibold text-white mb-1">Broker connection locked</h3>',
     '  <p class="text-sm text-white/60 max-w-md mx-auto">This form unlocks automatically once our desk verifies your payment. Submit your reference at checkout and we will activate your plan.</p>',
-    '  <a href="pricing.html" class="inline-flex mt-5 text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-5 py-2.5 transition-colors">View plans</a>',
+    '  <a href="pricing.html" class="inline-flex mt-5 text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-5 py-2.5 transition-colors">View plans</a>',
     "</div>",
   ].join("");
 }

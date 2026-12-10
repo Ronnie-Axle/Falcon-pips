@@ -94,7 +94,7 @@ function subscriptionCard(item) {
     item.status === "pending"
       ? [
           '<div class="flex flex-wrap gap-2 mt-4">',
-          '  <button type="button" data-verify="' + escapeHtml(item.id) + '" class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Verify payment</button>',
+          '  <button type="button" data-verify="' + escapeHtml(item.id) + '" class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-2 transition-colors">Verify payment</button>',
           '  <button type="button" data-reject="' + escapeHtml(item.id) + '" class="text-xs font-medium text-brand-rose border border-brand-rose/30 hover:bg-brand-rose/10 rounded-full px-4 py-2 transition-colors">Reject</button>',
           "</div>",
         ].join("")

@@ -27,9 +27,9 @@
             },
             colors: {
               brand: {
-                midnight: "#0B1405",
+                midnight: "#071d16",
                 white: "#FFFFFF",
-                lime: "#C7F45B",
+                lime: "#2e7d58",
                 rose: "#FB7185",
               },
             },
@@ -41,7 +41,7 @@
       html,
       body {
         min-height: 100%;
-        background: #0b1405;
+        background: #071d16;
         color: #fff;
         font-family: "Open Sans", sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -61,7 +61,7 @@
       }
 
       .glass-card {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(16, 28, 8, 0.82));
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(13, 43, 32, 0.82));
         border: 1px solid rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
@@ -72,7 +72,7 @@
         width: 100%;
         border-radius: 0.75rem;
         border: 1px solid rgba(255, 255, 255, 0.15);
-        background: rgba(11, 20, 5, 0.8);
+        background: rgba(7, 29, 22, 0.8);
         padding: 0.75rem 1rem;
         color: white;
         font: inherit;
@@ -85,7 +85,7 @@
 
       .field-control:focus {
         outline: none;
-        border-color: rgba(199, 244, 91, 0.65);
+        border-color: rgba(46, 125, 88, 0.65);
       }
     </style>
   </head>
@@ -94,7 +94,7 @@
     <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94vw] max-w-6xl">
       <nav
         aria-label="Primary Navigation"
-        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#0B1405]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#071d16]/90 ring-1 ring-white/10 rounded-3xl sm:rounded-full py-2 pl-4 pr-2 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
       >
         <a href="index.html#home" class="flex items-center gap-2.5 shrink-0">
           <span class="w-8 h-8 rounded-full bg-brand-lime/15 border border-brand-lime/35 flex items-center justify-center text-brand-lime font-mono text-xs">FP</span>
@@ -109,11 +109,11 @@
         <div class="flex items-center gap-2">
           <div data-auth-anonymous class="flex items-center gap-2">
             <a href="login.html" class="hidden sm:inline-flex text-xs font-medium text-white/80 hover:text-brand-lime px-3 py-2 transition-colors">Log In</a>
-            <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Sign Up</a>
+            <a href="signup.html" class="inline-flex items-center text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-2 transition-colors">Sign Up</a>
           </div>
           <div data-authenticated hidden class="flex items-center gap-2">
             <a href="dashboard.html" class="hidden sm:inline-flex text-xs text-white/75 hover:text-brand-lime px-2 py-2 transition-colors">Dashboard</a>
-            <button type="button" data-auth-logout class="text-xs font-semibold text-brand-midnight bg-brand-lime hover:bg-[#d3f77a] rounded-full px-4 py-2 transition-colors">Log Out</button>
+            <button type="button" data-auth-logout class="text-xs font-semibold text-white bg-brand-lime hover:bg-[#256547] rounded-full px-4 py-2 transition-colors">Log Out</button>
           </div>
         </div>
         <div class="md:hidden w-full flex items-center justify-center gap-5 border-t border-white/10 pt-2">
@@ -240,10 +240,10 @@
             </div>
           </div>
           <label class="flex items-start gap-3 text-xs text-white/65 leading-relaxed">
-            <input id="risk-acknowledgement" type="checkbox" required class="mt-0.5 accent-[#C7F45B]" />
+            <input id="risk-acknowledgement" type="checkbox" required class="mt-0.5 accent-[#2e7d58]" />
             <span>I understand trading involves substantial risk and returns are not guaranteed.</span>
           </label>
-          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-brand-lime hover:bg-[#d3f77a] text-brand-midnight font-semibold text-sm px-6 py-3 transition-colors">
+          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-brand-lime hover:bg-[#256547] text-white font-semibold text-sm px-6 py-3 transition-colors">
             Request Information
           </button>
           <p id="form-notice" class="hidden rounded-xl border border-brand-lime/25 bg-brand-lime/[0.06] px-4 py-3 text-xs leading-relaxed text-white/75" role="status" aria-live="polite"></p>
