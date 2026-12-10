@@ -246,7 +246,7 @@ async function setStatus(id, status, button) {
 
 onAuthStateChanged(auth, (user) => {
   if (!user) {
-    showGate("Sign in with an admin account to open the dashboard.");
+    window.location.replace("login.html");
     return;
   }
   if (!isAdmin(user)) {
