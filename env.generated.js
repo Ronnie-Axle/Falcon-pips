@@ -9,6 +9,6 @@ export const ENV = {
   "FIREBASE_MESSAGING_SENDER_ID": "777091193946",
   "FIREBASE_APP_ID": "1:777091193946:web:2a10e88db7e44563948c63",
   "ADMIN_EMAILS": [
-    "ronnieaxle001@gmail.com"
+    "ezralaasi@gmail.com"
   ]
 };
